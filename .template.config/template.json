@@ -1,0 +1,88 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Ali Can Yücel",
+  "classifications": [
+    "Clean Architecture",
+    "DDD",
+    "CQRS",
+    "Web API",
+    "MediatR",
+    "MassTransit",
+    "Multi-Tenant"
+  ],
+  "identity": "AliCanYucel.CleanArchitecture.Template",
+  "name": "Clean Architecture Template by Ali Can Yücel",
+  "shortName": "cleanarch",
+  "description": "Enterprise-grade .NET Clean Architecture template with CQRS, DDD, Saga, Multi-Tenancy, Redis, RabbitMQ, Serilog, OpenTelemetry, Prometheus, Grafana, JWT, Rate Limiting, Health Checks, Docker, CI/CD",
+  "tags": {
+    "language": "C#",
+    "type": "solution"
+  },
+  "sourceName": "CleanArchitecture",
+  "preferNameDirectory": true,
+  "symbols": {
+    "ProjectName": {
+      "type": "parameter",
+      "datatype": "string",
+      "defaultValue": "MyProject",
+      "replaces": "CleanArchitecture",
+      "description": "The name of the project."
+    },
+    "IncludeDocker": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "true",
+      "description": "Include Docker and Docker Compose support."
+    },
+    "IncludeTests": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "true",
+      "description": "Include unit test project."
+    },
+    "IncludeK6": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "true",
+      "description": "Include K6 load test scripts."
+    },
+    "IncludeCICD": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "true",
+      "description": "Include GitHub Actions CI/CD pipeline."
+    }
+  },
+  "sources": [
+    {
+      "modifiers": [
+        {
+          "condition": "(!IncludeDocker)",
+          "exclude": [
+            "Dockerfile",
+            "docker-compose.yml",
+            "docker/**"
+          ]
+        },
+        {
+          "condition": "(!IncludeTests)",
+          "exclude": [
+            "tests/**"
+          ]
+        },
+        {
+          "condition": "(!IncludeK6)",
+          "exclude": [
+            "k6/**"
+          ]
+        },
+        {
+          "condition": "(!IncludeCICD)",
+          "exclude": [
+            ".github/**"
+          ]
+        }
+      ]
+    }
+  ]
+}

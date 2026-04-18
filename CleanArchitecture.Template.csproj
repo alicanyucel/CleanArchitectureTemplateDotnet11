@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>AliCanYucel.CleanArchitecture.Template</PackageId>
+    <PackageVersion>1.0.0</PackageVersion>
+    <Title>Clean Architecture Template by Ali Can Yücel</Title>
+    <Authors>Ali Can Yücel</Authors>
+    <Description>
+      Enterprise-grade .NET 11 Clean Architecture template.
+      Includes: Clean Architecture, SOLID, DDD, CQRS, MediatR, Saga Pattern,
+      Result Pattern, Unit of Work, Repository Pattern, AOP Pipeline Behaviors,
+      Multi-Tenancy, FluentValidation, AutoMapper, EF Core, Redis, RabbitMQ,
+      MassTransit, Serilog, OpenTelemetry, Prometheus, Grafana, JWT/OAuth,
+      Rate Limiting, Health Checks, Docker, Docker Compose, GitHub Actions CI/CD,
+      SonarQube, K6 Load Testing, xUnit, NSubstitute, FluentAssertions.
+    </Description>
+    <PackageTags>cleanarchitecture;cqrs;ddd;mediatr;masstransit;saga;multitenant;dotnet;template</PackageTags>
+    <PackageProjectUrl>https://github.com/alicanYucel/CleanArchitecture</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/alicanYucel/CleanArchitecture</RepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <TargetFramework>net11.0</TargetFramework>
+    <IncludeContentInPack>true</IncludeContentInPack>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <ContentTargetFolders>content</ContentTargetFolders>
+    <NoDefaultExcludes>true</NoDefaultExcludes>
+    <PackageType>Template</PackageType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="src\**\*" Exclude="src\**\bin\**;src\**\obj\**" />
+    <Content Include="tests\**\*" Exclude="tests\**\bin\**;tests\**\obj\**" />
+    <Content Include="k6\**\*" />
+    <Content Include="docker\**\*" />
+    <Content Include=".github\**\*" />
+    <Content Include=".template.config\**\*" />
+    <Content Include="Dockerfile" />
+    <Content Include="docker-compose.yml" />
+    <Content Include="SonarQube.Analysis.xml" />
+    <Content Include="*.sln" />
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>
